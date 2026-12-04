@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4D6252">
+  <title>Hafidz &amp; Syikin | Wedding Invitation</title>
+  <meta name="description" content="You are warmly invited to celebrate the wedding of Hafidz and Syikin">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- MUSIC CONTROL -->
+  <div class="music-control" id="musicControl">
+    <button id="musicToggle" class="music-button" type="button" aria-label="Play music">♫</button>
+    <span id="musicLabel">Play music</span>
+  </div>
+
+  <!-- BACKGROUND MUSIC -->
+  <audio id="weddingMusic" loop preload="auto">
+    <source src="./WhatsApp Audio 2026-11-18 at 10.15.51.mpeg" type="audio/mpeg">
+  </audio>
+
+  <!-- PHOTO COVER -->
+  <section class="cover photo-cover" id="cover">
+    <img
+      class="cover-photo"
+      src="WhatsApp Image 2026-12-02 at 15.44.19.jpeg"
+      alt="Hafidz and Syikin pre-wedding photograph"
+    >
+    <div class="cover-photo-overlay"></div>
+    <div class="photo-cover-frame"></div>
+
+    <div class="photo-cover-content">
+      <p class="photo-cover-eyebrow">WALIMATUL URUS</p>
+      <h1 class="photo-cover-names">Hafidz <span>&amp;</span> Syikin</h1>
+      <p class="photo-cover-date">20 DECEMBER 2026</p>
+    </div>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="cover-navigation" aria-label="Wedding invitation shortcuts">
+      <button class="cover-nav-item open-invitation-nav" id="openInvitation" type="button">
+        <span class="cover-nav-icon">✧</span>
+        <span>OPEN<br>INVITATION</span>
+      </button>
+
+      <a class="cover-nav-item"
+         href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Wedding+of+Hafidz+%26+Syikin&amp;dates=20261220T020000Z/20261220T120000Z&amp;location=Dewan+Chee+Yee+Khor,+Lahad+Datu,+Sabah"
+         target="_blank" rel="noopener">
+        <span class="cover-nav-icon">▦</span>
+        <span>CALENDAR</span>
+      </a>
+
+      <a class="cover-nav-item" href="https://wa.me/601110400393" target="_blank" rel="noopener">
+        <span class="cover-nav-icon">♡</span>
+        <span>HUBUNGI</span>
+      </a>
+
+      <a class="cover-nav-item"
+         href="https://www.google.com/maps/search/?api=1&amp;query=Dewan+Chee+Yee+Khor+Lahad+Datu+Sabah"
+         target="_blank" rel="noopener">
+        <span class="cover-nav-icon">⌖</span>
+        <span>LOKASI</span>
+      </a>
+    </nav>
+  </section>
+
+  <!-- MAIN INVITATION -->
+  <main id="invitation" class="invitation is-hidden">
+
+    <!-- HERO -->
+    <section class="hero section-shell">
+      <p class="eyebrow">WITH JOY IN OUR HEARTS</p>
+      <h2 class="script-heading">Together with our families</h2>
+      <p class="intro-copy">We invite you to join us as we begin our forever.</p>
+      <h1 class="couple-names">
+        <span>Hafidz</span><i>&amp;</i><span>Syikin</span>
+      </h1>
+      <div class="ornament"><span></span> ✧ <span></span></div>
+      <p class="event-date">SUNDAY, 20 DECEMBER 2026</p>
+      <p class="event-place">DEWAN CHEE YEE KHOR, LAHAD DATU, SABAH</p>
+      <a class="text-link" href="#details">DISCOVER THE DETAILS ↓</a>
+    </section>
+
+    <!-- COUNTDOWN -->
+    <section class="countdown-section section-shell">
+      <p class="eyebrow">THE BIG DAY IS ALMOST HERE</p>
+      <h2 class="script-heading">Counting down to forever</h2>
+      <div class="countdown">
+        <div><strong id="days">00</strong><span>Days</span></div>
+        <div><strong id="hours">00</strong><span>Hours</span></div>
+        <div><strong id="minutes">00</strong><span>Minutes</span></div>
+        <div><strong id="seconds">00</strong><span>Seconds</span></div>
+      </div>
+    </section>
+
+    <!-- EVENT DETAILS -->
+    <section class="details-section section-shell" id="details">
+      <p class="eyebrow">SAVE THE DATE</p>
+      <h2 class="script-heading">Join Us on Our Special Day</h2>
+      <p class="section-note">
+        A day filled with love, laughter and precious memories.
+        We would be honoured to have you celebrate with us.
+      </p>
+
+      <div class="details-grid">
+        <article class="detail-card">
+          <div class="detail-icon">✧</div>
+          <p class="eyebrow">THE OCCASION</p>
+          <h3>Wedding Celebration</h3>
+          <p>Sunday, 20 December 2026</p>
+          <p>10:00 AM – 8:00 PM</p>
+        </article>
+
+        <article class="detail-card">
+          <div class="detail-icon">⌖</div>
+          <p class="eyebrow">THE VENUE</p>
+          <h3>Dewan Chee Yee Khor</h3>
+          <p>91100 Lahad Datu, Sabah, Malaysia</p>
+          <a class="outline-link"
+             href="https://www.google.com/maps/search/?api=1&amp;query=Dewan+Chee+Yee+Khor+Lahad+Datu+Sabah"
+             target="_blank" rel="noopener">GET DIRECTIONS ↗</a>
+        </article>
+      </div>
+
+      <!-- FAMILY CONTACTS -->
+      <div class="family-contact-section">
+        <p class="eyebrow">NEED MORE INFORMATION?</p>
+        <h2 class="script-heading">We're Here to Help</h2>
+        <p class="section-note">
+          For enquiries about the wedding celebration,
+          please feel free to contact our family representative.
+        </p>
+
+        <div class="family-contact-card">
+          <div class="contact-icon">♡</div>
+          <div class="contact-information">
+            <p class="eyebrow">FAMILY REPRESENTATIVE</p>
+            <h3>Salma Razmi</h3>
+            <p>+60 11-1040 0393</p>
+          </div>
+          <div class="contact-actions">
+            <a class="contact-button" href="tel:+601110400393">☎ CALL</a>
+            <a class="contact-button whatsapp-button" href="https://wa.me/601110400393" target="_blank" rel="noopener">WHATSAPP ↗</a>
+          </div>
+        </div>
+        <p class="contact-note">We look forward to welcoming you!</p>
+      </div>
+    </section>
+
+    <!-- QUOTE -->
+    <section class="quote-section section-shell">
+      <span class="quote-mark">“</span>
+      <blockquote>Two hearts, one promise, and a lifetime of beautiful tomorrows.</blockquote>
+      <p class="eyebrow">A PROMISE OF FOREVER</p>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery-section section-shell" id="gallery">
+      <p class="eyebrow">OUR FAVOURITE MOMENTS</p>
+      <h2 class="script-heading">A little glimpse of us</h2>
+      <p class="section-note">Tap any photograph to view it up close.</p>
+
+      <div class="gallery-grid">
+        <button class="gallery-item gallery-tall" data-index="0" type="button">
+          <img src="WhatsApp Image 2026-12-02 at 15.44.19.jpeg" alt="Wedding photograph 1">
+          <span>01</span>
+        </button>
+        <button class="gallery-item" data-index="1" type="button">
+          <img src="WhatsApp Image 2026-12-02 at 15.44.18.jpeg" alt="Wedding photograph 2">
+          <span>02</span>
+        </button>
+        <button class="gallery-item" data-index="2" type="button">
+          <img src="WhatsApp Image 2026-12-02 at 15.44.17.jpeg" alt="Wedding photograph 3">
+          <span>03</span>
+        </button>
+      </div>
+
+      <div class="gallery-controls">
+        <button class="round-button" id="galleryPrev" type="button" aria-label="Previous photo">←</button>
+        <span id="galleryCounter">01 / 03</span>
+        <button class="round-button" id="galleryNext" type="button" aria-label="Next photo">→</button>
+        <button class="text-link slideshow-toggle" id="slideshowToggle" type="button">START SLIDESHOW</button>
+      </div>
+    </section>
+
+    <!-- RSVP -->
+    <section class="rsvp-section section-shell" id="rsvp">
+      <p class="eyebrow">KINDLY REPLY BY 19 DECEMBER 2026</p>
+      <h2 class="script-heading">Will you be joining us?</h2>
+      <p class="section-note">Your presence will make our day even more meaningful.</p>
+      <button class="primary-button rsvp-open-button" id="openRsvp" type="button">RESPOND TO INVITATION ✧</button>
+
+      <div class="rsvp-modal" id="rsvpModal" aria-hidden="true">
+        <div class="rsvp-modal-card" role="dialog" aria-modal="true" aria-labelledby="rsvpHeading">
+          <button class="rsvp-modal-close" id="closeRsvp" type="button" aria-label="Close RSVP">&times;</button>
+          <div class="rsvp-modal-decoration">✧</div>
+          <p class="eyebrow">HAFIDZ &amp; SYIKIN</p>
+          <h2 class="script-heading" id="rsvpHeading">Kindly Respond</h2>
+          <p class="rsvp-modal-note">We would be delighted to celebrate this special day with you.</p>
+
+          <form id="rsvpForm" class="rsvp-form">
+            <label for="guestName">Your name</label>
+            <input id="guestName" name="name" type="text" placeholder="Enter your full name" required>
+
+            <label for="attendance">Will you attend?</label>
+            <select id="attendance" name="attendance">
+              <option value="Attending">Joyfully accepts</option>
+              <option value="Not attending">Regretfully declines</option>
+            </select>
+
+            <div id="guestCountField">
+              <label for="guestCount">Number of guests</label>
+              <select id="guestCount" name="guests">
+                <option value="1">1 guest</option>
+                <option value="2">2 guests</option>
+                <option value="3">3 guests</option>
+                <option value="4">4 guests</option>
+                <option value="5">5 guests</option>
+              </select>
+            </div>
+
+            <label for="guestMessage">A little message (optional)</label>
+            <textarea id="guestMessage" name="message" rows="3" placeholder="Leave your wishes for the couple..."></textarea>
+
+            <label class="consent-line">
+              <input id="showName" type="checkbox" checked>
+              I agree that my name may appear in the guest attendance list.
+            </label>
+
+            <button class="primary-button submit-button" type="submit">SEND RSVP ✧</button>
+            <p class="form-status" id="formStatus" aria-live="polite"></p>
+          </form>
+
+          <div class="rsvp-success is-hidden" id="rsvpSuccess">
+            <div class="success-icon">✧</div>
+            <h3 class="script-heading">Thank You!</h3>
+            <p>Your response has been received.</p>
+            <button class="primary-button" id="finishRsvp" type="button">CLOSE ✧</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUESTBOOK -->
+    <section class="guestbook-section section-shell">
+      <p class="eyebrow">CELEBRATING WITH US</p>
+      <h2 class="script-heading">Our lovely guests</h2>
+      <p class="guest-count"><strong id="attendingCount">0</strong> guests have confirmed their attendance</p>
+      <ul class="guest-list" id="guestList">
+        <li class="guest-empty">Guest names will appear here.</li>
+      </ul>
+      <p class="guest-privacy">Only guests who agree to display their names will appear on this list.</p>
+    </section>
+
+    <!-- CLOSING -->
+    <section class="closing-section section-shell">
+      <div class="ornament"><span></span> ✧ <span></span></div>
+      <h2 class="script-heading">We cannot wait to celebrate with you</h2>
+      <p>With love,</p>
+      <h3 class="closing-names">Hafidz &amp; Syikin</h3>
+      <a class="text-link" href="#cover">BACK TO TOP ↑</a>
+    </section>
+
+    <footer class="footer">MADE WITH LOVE ·</footer>
+  </main>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close photo">×</button>
+    <button class="lightbox-arrow prev" id="lightboxPrev" type="button" aria-label="Previous photo">‹</button>
+    <img id="lightboxImage" src="WhatsApp Image 2026-12-02 at 15.44.19.jpeg" alt="Wedding photograph">
+    <button class="lightbox-arrow next" id="lightboxNext" type="button" aria-label="Next photo">›</button>
+    <p id="lightboxCaption">01 / 03</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

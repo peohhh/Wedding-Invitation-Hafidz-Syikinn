@@ -1,37 +1,24 @@
-
+```css
 /* ==================================================
    HAFIDZ & SYIKIN — WEDDING INVITATION
    SAGE GREEN × CHAMPAGNE GOLD
-   COMPLETE RESPONSIVE STYLESHEET
-================================================== */
-
-/* ==================================================
-   01. COLOR VARIABLES & GLOBAL SETTINGS
+   Elegant • Soft • Timeless
 ================================================== */
 
 :root {
-    --olive: #718572;
-    --olive-dark: #4D6252;
-    --olive-deep: #344638;
-    --olive-light: #879987;
-    --olive-soft: #A9B6A4;
-
+    --sage: #879987;
+    --sage-dark: #4D6252;
+    --sage-deep: #3F5144;
+    --sage-light: #A9B7A5;
     --champagne: #E8D9B8;
     --champagne-light: #F5EBD7;
-    --gold: #D2B77F;
-    --gold-dark: #B99A60;
-
-    --text: #F5EBD7;
-    --muted: #D8CBAE;
-
-    --border: rgba(232, 217, 184, .30);
-
-    --serif: "Cormorant Garamond", Georgia, serif;
-    --script: "Great Vibes", cursive;
-    --sans: "Montserrat", sans-serif;
-
-    --section-padding: 90px 22px;
-    --content-width: 1050px;
+    --gold: #C9AE7C;
+    --gold-dark: #A98D5E;
+    --cream: #F8F5ED;
+    --text: #4D554B;
+    --muted: #85877B;
+    --border: rgba(201, 174, 124, 0.35);
+    --shadow: 0 12px 35px rgba(48, 65, 51, 0.10);
 }
 
 * {
@@ -46,22 +33,18 @@ html {
 }
 
 body {
-    width: 100%;
-    overflow-x: hidden;
-
-    background: var(--olive-dark);
-    color: var(--champagne-light);
-
-    font-family: var(--sans);
-    font-size: 14px;
+    font-family: 'Montserrat', sans-serif;
+    background: var(--cream);
+    color: var(--text);
     line-height: 1.8;
+    overflow-x: hidden;
 }
 
-body,
 button,
 input,
+select,
 textarea {
-    font-family: var(--sans);
+    font: inherit;
 }
 
 button,
@@ -69,8 +52,13 @@ a {
     -webkit-tap-highlight-color: transparent;
 }
 
+button {
+    cursor: pointer;
+}
+
 a {
     color: inherit;
+    text-decoration: none;
 }
 
 img {
@@ -78,1410 +66,1242 @@ img {
     max-width: 100%;
 }
 
-button {
-    cursor: pointer;
-}
-
 .is-hidden {
     display: none !important;
 }
 
-section {
-    position: relative;
-}
-
 /* ==================================================
-   02. GENERAL TYPOGRAPHY
+   MUSIC CONTROL
 ================================================== */
 
-h1,
-h2,
-h3,
-h4 {
-    font-family: var(--serif);
-    font-weight: 400;
-    line-height: 1.2;
-}
-
-.section-label,
-.eyebrow {
-    color: var(--gold);
-
+.music-control {
+    position: fixed;
+    top: 22px;
+    right: 22px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 13px 7px 7px;
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    background: rgba(248, 245, 237, 0.94);
+    color: var(--sage-dark);
+    box-shadow: var(--shadow);
     font-size: 10px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
-.section-title {
-    margin: 12px 0 18px;
-
+.music-button {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background: var(--sage-dark);
     color: var(--champagne-light);
-
-    font-family: var(--serif);
-    font-size: clamp(34px, 5vw, 52px);
-    font-weight: 400;
-}
-
-.section-note {
-    max-width: 600px;
-    margin: 0 auto;
-
-    color: var(--muted);
-
-    font-size: 12px;
-    line-height: 2;
+    font-size: 17px;
 }
 
 /* ==================================================
-   03. FINAL WEDDING COVER
+   PHOTO COVER
 ================================================== */
 
 .photo-cover {
-    position: relative !important;
-    isolation: isolate;
-
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
     width: 100%;
-    min-height: 100vh !important;
-    min-height: 100svh !important;
-
-    height: auto;
-    padding: 0 !important;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     overflow: hidden;
-    background: var(--olive-dark);
+    background: var(--sage-dark);
+    color: var(--champagne-light);
 }
 
-/* Background Image */
-
-.photo-cover .cover-photo {
+.cover-photo {
     position: absolute;
     inset: 0;
-
-    z-index: 0;
-
     width: 100%;
     height: 100%;
-    max-width: none;
-
     object-fit: cover;
-    object-position: center 40%;
+    object-position: center;
 }
 
-/* Image Overlay */
-
-.photo-cover .cover-photo-overlay {
+.cover-photo-overlay {
     position: absolute;
     inset: 0;
-
-    z-index: 1;
-
-    background: linear-gradient(
-        180deg,
-        rgba(25, 38, 29, .25) 0%,
-        rgba(25, 38, 29, .18) 40%,
-        rgba(25, 38, 29, .55) 75%,
-        rgba(25, 38, 29, .88) 100%
-    );
+    background:
+        linear-gradient(
+            180deg,
+            rgba(35, 49, 39, 0.25),
+            rgba(35, 49, 39, 0.45) 45%,
+            rgba(35, 49, 39, 0.76)
+        );
 }
 
-/* Gold Frame */
-
-.photo-cover .photo-cover-frame {
+.photo-cover-frame {
     position: absolute;
-    inset: 22px;
-
-    z-index: 2;
-
-    border: 1px solid rgba(232, 217, 184, .65);
-
+    inset: 25px;
+    border: 1px solid rgba(232, 217, 184, 0.65);
     pointer-events: none;
 }
 
-/* Cover Content */
-
-.photo-cover .photo-cover-content {
+.photo-cover-content {
     position: relative;
-    z-index: 3;
-
-    width: 100%;
-
-    min-height: 100vh;
-    min-height: 100svh;
-
-    padding: 40px 20px 125px;
-
-    display: flex;
-    flex-direction: column;
-
-    align-items: center;
-    justify-content: center;
-
+    z-index: 2;
+    width: min(90%, 650px);
+    padding: 40px 15px 110px;
     text-align: center;
 }
 
-/* Cover Heading */
-
 .photo-cover-eyebrow {
-    margin: 0 0 20px;
-
-    color: var(--champagne-light);
-
-    font-family: var(--serif);
+    margin-bottom: 22px;
+    color: var(--champagne);
     font-size: 11px;
-
-    letter-spacing: 4px;
+    letter-spacing: 5px;
+    font-weight: 500;
 }
 
-/* Couple Names */
-
 .photo-cover-names {
-    max-width: 100%;
-
-    margin: 0;
-
-    color: var(--champagne-light);
-
-    font-family: var(--serif);
-    font-size: clamp(48px, 8vw, 82px);
-
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(65px, 11vw, 112px);
     font-weight: 400;
-    line-height: 1.1;
-
-    text-shadow: 0 3px 15px rgba(0, 0, 0, .3);
+    line-height: 1.15;
+    color: var(--champagne-light);
+    text-shadow: 0 3px 15px rgba(0, 0, 0, 0.2);
 }
 
 .photo-cover-names span {
-    color: var(--gold);
-
-    font-size: .72em;
-    font-style: italic;
+    display: inline-block;
+    margin: 0 7px;
+    color: var(--champagne);
+    font-size: 0.65em;
 }
-
-/* Date */
 
 .photo-cover-date {
-    margin: 17px 0 0;
-
+    margin-top: 22px;
     color: var(--champagne-light);
-
-    font-size: 9px;
-    letter-spacing: 3px;
+    font-size: 11px;
+    letter-spacing: 4px;
 }
 
-/* Open Invitation */
-
-.photo-open-button {
-    min-width: 220px;
-    min-height: 50px;
-
-    margin-top: 28px;
-    padding: 13px 25px;
-
+.primary-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 12px;
-
+    min-height: 48px;
+    padding: 13px 28px;
     border: 1px solid var(--gold);
-    border-radius: 0;
-
-    background: rgba(77, 98, 82, .88);
-
+    border-radius: 2px;
+    background: var(--sage-dark);
     color: var(--champagne-light);
-
     font-size: 10px;
     font-weight: 500;
     letter-spacing: 2px;
+    transition: 0.3s ease;
+}
 
-    transition: .3s ease;
+.primary-button:hover {
+    background: var(--champagne);
+    color: var(--sage-deep);
+    transform: translateY(-2px);
+}
+
+.photo-open-button {
+    margin-top: 35px;
+    min-width: 220px;
+    background: var(--champagne);
+    color: var(--sage-deep);
+    border-color: var(--champagne);
 }
 
 .photo-open-button:hover {
-    background: var(--champagne);
-    color: var(--olive-dark);
+    background: var(--sage-dark);
+    color: var(--champagne-light);
 }
 
-.photo-open-button span {
-    color: var(--gold);
-    font-size: 16px;
-}
-
-/* Bottom Navigation */
-
-.photo-cover .cover-navigation {
+.cover-navigation {
     position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-
-    z-index: 4;
-
-    width: 100%;
-    min-height: 88px;
-
-    padding: 10px 0;
-
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-
-    background: rgba(36, 48, 39, .96);
-
-    border-top: 1px solid var(--gold);
+    z-index: 3;
+    bottom: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(90%, 440px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 55px;
 }
 
-.photo-cover .cover-nav-item {
-    min-width: 0;
-    min-height: 65px;
-
+.cover-nav-item {
     display: flex;
     flex-direction: column;
-
     align-items: center;
-    justify-content: center;
-
-    gap: 7px;
-
-    border-right: 1px solid rgba(210, 183, 127, .35);
-
+    gap: 5px;
     color: var(--champagne-light);
-    text-decoration: none;
-
-    transition: .3s ease;
-}
-
-.photo-cover .cover-nav-item:last-child {
-    border-right: none;
-}
-
-.photo-cover .cover-nav-item:hover {
-    background: rgba(232, 217, 184, .08);
-}
-
-.photo-cover .cover-nav-icon {
-    color: var(--gold);
-    font-size: 23px;
-    line-height: 1;
-}
-
-.photo-cover .cover-nav-item span:last-child {
-    color: var(--champagne-light);
-
-    font-size: 8px;
-    font-weight: 500;
+    font-size: 9px;
     letter-spacing: 1.5px;
+    transition: 0.3s ease;
+}
+
+.cover-nav-item:hover {
+    color: var(--champagne);
+    transform: translateY(-3px);
+}
+
+.cover-nav-icon {
+    font-size: 22px;
+    color: var(--champagne);
 }
 
 /* ==================================================
-   04. MAIN INVITATION
+   MAIN INVITATION GENERAL
 ================================================== */
 
-#invitation {
+.invitation {
     width: 100%;
     overflow: hidden;
-    background: var(--olive-dark);
+    background: var(--cream);
 }
+
+.section-shell {
+    width: min(100% - 40px, 1000px);
+    margin: 0 auto;
+    padding: 95px 0;
+    text-align: center;
+}
+
+.eyebrow {
+    margin-bottom: 15px;
+    color: var(--gold-dark);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.script-heading {
+    color: var(--sage-dark);
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(37px, 6vw, 55px);
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.section-note {
+    max-width: 570px;
+    margin: 15px auto 35px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2;
+}
+
+.intro-copy {
+    margin: 15px auto 25px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* ==================================================
+   HERO
+================================================== */
 
 .hero {
-    position: relative;
+    padding-top: 120px;
+    padding-bottom: 105px;
+    background: var(--cream);
+}
 
-    min-height: 90vh;
-    min-height: 90svh;
+.hero .script-heading {
+    margin-bottom: 5px;
+}
 
-    padding: 100px 20px;
-
+.couple-names {
     display: flex;
-    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+    color: var(--sage-dark);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 8vw, 78px);
+    font-weight: 500;
+    line-height: 1.15;
+}
 
+.couple-names i {
+    color: var(--gold);
+    font-family: 'Great Vibes', cursive;
+    font-size: 0.75em;
+    font-weight: 400;
+}
+
+.ornament {
+    display: flex;
     align-items: center;
     justify-content: center;
-
-    text-align: center;
-
-    background:
-        linear-gradient(
-            rgba(52, 70, 56, .88),
-            rgba(77, 98, 82, .94)
-        );
-}
-
-.hero::before,
-.hero::after {
-    content: "";
-
-    position: absolute;
-    width: 180px;
-    height: 180px;
-
-    border: 1px solid rgba(232, 217, 184, .25);
-    border-radius: 50%;
-}
-
-.hero::before {
-    top: -90px;
-    left: -90px;
-}
-
-.hero::after {
-    bottom: -90px;
-    right: -90px;
-}
-
-.hero-content {
-    position: relative;
-    z-index: 1;
-
-    max-width: 750px;
-    width: 100%;
-}
-
-.hero-subtitle {
-    margin-bottom: 25px;
-
-    color: var(--champagne);
-    font-size: 10px;
-    letter-spacing: 4px;
-}
-
-.hero-names {
-    color: var(--champagne-light);
-
-    font-family: var(--script);
-    font-size: clamp(60px, 10vw, 105px);
-
-    line-height: 1.2;
-}
-
-.hero-date {
-    margin-top: 25px;
-
+    gap: 15px;
+    margin: 25px auto;
     color: var(--gold);
-    font-size: 11px;
-    letter-spacing: 4px;
 }
 
-.hero-divider {
-    width: 80px;
+.ornament span {
+    width: 55px;
     height: 1px;
-
-    margin: 30px auto;
-
     background: var(--gold);
 }
 
-.hero-description {
-    max-width: 500px;
-    margin: 0 auto;
+.event-date {
+    color: var(--sage-dark);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
 
+.event-place {
+    margin-top: 8px;
     color: var(--muted);
-    font-family: var(--serif);
-    font-size: 19px;
-    line-height: 1.8;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.text-link {
+    display: inline-block;
+    margin-top: 30px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--gold);
+    color: var(--sage-dark);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    background: none;
+    transition: 0.3s ease;
+}
+
+.text-link:hover {
+    color: var(--gold-dark);
 }
 
 /* ==================================================
-   05. COUNTDOWN
+   COUNTDOWN
 ================================================== */
 
 .countdown-section {
+    width: 100%;
+    max-width: none;
     padding: 75px 20px;
-
-    text-align: center;
-
-    background: var(--olive-deep);
+    background: var(--sage-dark);
+    color: var(--champagne-light);
 }
 
-.countdown-section .section-title {
-    margin-bottom: 35px;
+.countdown-section .eyebrow {
+    color: var(--champagne);
 }
 
-.countdown-container {
-    max-width: 650px;
-    margin: 0 auto;
+.countdown-section .script-heading {
+    color: var(--champagne-light);
+}
 
+.countdown {
+    width: min(100%, 600px);
+    margin: 40px auto 0;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 15px;
 }
 
-.countdown-box {
-    padding: 22px 10px;
-
-    border: 1px solid var(--border);
-
-    background: rgba(232, 217, 184, .06);
+.countdown > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 8px;
+    border: 1px solid rgba(232, 217, 184, 0.35);
+    background: rgba(255, 255, 255, 0.04);
 }
 
-.countdown-box span,
-.countdown-box .count-number {
-    display: block;
-
-    color: var(--champagne-light);
-
-    font-family: var(--serif);
-    font-size: clamp(30px, 5vw, 43px);
+.countdown strong {
+    color: var(--champagne);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(35px, 6vw, 48px);
+    font-weight: 500;
     line-height: 1.2;
 }
 
-.countdown-box small {
-    display: block;
-    margin-top: 9px;
-
-    color: var(--gold);
-
-    font-size: 8px;
-    letter-spacing: 2px;
+.countdown span {
+    margin-top: 8px;
+    color: var(--champagne-light);
+    font-size: 9px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
 }
 
 /* ==================================================
-   06. WEDDING DETAILS
+   EVENT DETAILS
 ================================================== */
 
 .details-section {
-    padding: var(--section-padding);
-
-    text-align: center;
-
-    background: var(--olive-dark);
+    padding-top: 100px;
+    padding-bottom: 100px;
 }
 
-.details-container {
-    max-width: var(--content-width);
-    margin: 45px auto 0;
-
+.details-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 22px;
+    margin-top: 45px;
 }
 
 .detail-card {
     padding: 38px 25px;
-
     border: 1px solid var(--border);
-
-    background: rgba(232, 217, 184, .05);
-
-    transition: .3s ease;
+    background: #F4F0E6;
+    box-shadow: var(--shadow);
+    transition: 0.3s ease;
 }
 
 .detail-card:hover {
-    border-color: var(--gold);
-    background: rgba(232, 217, 184, .09);
+    transform: translateY(-5px);
 }
 
 .detail-icon {
-    margin-bottom: 18px;
-
-    color: var(--gold);
-    font-size: 27px;
+    margin-bottom: 15px;
+    color: var(--gold-dark);
+    font-size: 28px;
 }
 
 .detail-card h3 {
-    margin-bottom: 14px;
-
-    color: var(--champagne);
-    font-size: 26px;
+    margin: 10px 0;
+    color: var(--sage-dark);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    font-weight: 600;
 }
 
-.detail-card p {
+.detail-card > p:not(.eyebrow) {
     color: var(--muted);
-    font-size: 12px;
-    line-height: 2;
+    font-size: 11px;
 }
 
-.detail-card strong {
-    color: var(--champagne-light);
-    font-weight: 500;
-}
-
-.detail-button {
+.outline-link {
     display: inline-block;
-
     margin-top: 20px;
-    padding: 10px 22px;
-
+    padding: 9px 17px;
     border: 1px solid var(--gold);
-
-    color: var(--champagne);
-    text-decoration: none;
-
+    color: var(--sage-dark);
     font-size: 9px;
     letter-spacing: 1.5px;
-
-    transition: .3s ease;
+    transition: 0.3s ease;
 }
 
-.detail-button:hover {
-    background: var(--champagne);
-    color: var(--olive-dark);
+.outline-link:hover {
+    background: var(--sage-dark);
+    color: var(--champagne-light);
 }
 
 /* ==================================================
-   07. FAMILY CONTACTS
+   FAMILY CONTACTS
 ================================================== */
 
 .family-contact-section {
     max-width: 760px;
-
-    margin: 0 auto;
-    padding: 80px 22px;
-
+    margin: 90px auto 0;
     text-align: center;
 }
 
 .family-contact-section .section-note {
     max-width: 520px;
     margin: 15px auto 30px;
-
-    line-height: 1.8;
-}
-
-.family-contact-container,
-.family-contact-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
 }
 
 .family-contact-card {
-    min-width: 0;
-    padding: 28px 18px;
-
     display: flex;
-    flex-direction: column;
     align-items: center;
-
-    border: 1px solid var(--gold);
-
-    background: var(--olive-deep);
-
-    transition: .3s ease;
-}
-
-.family-contact-card:hover {
-    background: var(--olive);
-}
-
-.family-contact-card h3,
-.family-contact-card h4 {
-    margin-bottom: 7px;
-
+    justify-content: space-between;
+    gap: 20px;
+    padding: 30px;
+    border: 1px solid var(--border);
+    background: var(--sage-dark);
     color: var(--champagne-light);
-    font-size: 23px;
+    box-shadow: var(--shadow);
+    text-align: left;
 }
 
-.family-contact-card p {
-    margin-bottom: 16px;
+.contact-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 55px;
+    height: 55px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    color: var(--champagne);
+    font-size: 24px;
+}
 
-    color: var(--muted);
+.contact-information {
+    flex: 1;
+}
+
+.contact-information .eyebrow {
+    margin-bottom: 5px;
+    color: var(--champagne);
+    font-size: 9px;
+}
+
+.contact-information h3 {
+    color: var(--champagne-light);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    font-weight: 600;
+}
+
+.contact-information > p:last-child {
+    color: var(--champagne);
     font-size: 11px;
 }
 
-.family-contact-card a {
-    display: inline-block;
-
-    padding: 9px 20px;
-
-    border: 1px solid var(--gold);
-
-    color: var(--champagne);
-    text-decoration: none;
-
-    font-size: 9px;
-    letter-spacing: 1.3px;
-
-    transition: .3s ease;
+.contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
 }
 
-.family-contact-card a:hover {
+.contact-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 15px;
+    border: 1px solid var(--champagne);
+    color: var(--champagne-light);
+    font-size: 9px;
+    letter-spacing: 1px;
+    transition: 0.3s ease;
+}
+
+.contact-button:hover {
     background: var(--champagne);
-    color: var(--olive-dark);
+    color: var(--sage-dark);
+}
+
+.whatsapp-button {
+    background: var(--champagne);
+    color: var(--sage-dark);
+}
+
+.whatsapp-button:hover {
+    background: transparent;
+    color: var(--champagne-light);
+}
+
+.contact-note {
+    margin-top: 20px;
+    color: var(--muted);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
 }
 
 /* ==================================================
-   08. QUOTE SECTION
+   QUOTE
 ================================================== */
 
 .quote-section {
-    padding: 90px 25px;
-
-    text-align: center;
-
-    background: var(--olive-deep);
-}
-
-.quote-container {
-    max-width: 760px;
-    margin: auto;
+    width: 100%;
+    max-width: none;
+    padding: 85px 25px;
+    background: #E9E8DC;
 }
 
 .quote-mark {
+    display: block;
     color: var(--gold);
-    font-family: var(--serif);
-    font-size: 70px;
-    line-height: .8;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 75px;
+    line-height: 0.8;
 }
 
-.quote-text {
-    margin: 20px auto;
-
-    color: var(--champagne-light);
-
-    font-family: var(--serif);
-    font-size: clamp(22px, 4vw, 32px);
+.quote-section blockquote {
+    max-width: 650px;
+    margin: 15px auto 20px;
+    color: var(--sage-dark);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(25px, 4vw, 36px);
     font-style: italic;
-    line-height: 1.6;
+    line-height: 1.5;
 }
 
-.quote-reference {
-    color: var(--gold);
-
-    font-size: 9px;
-    letter-spacing: 2px;
+.quote-section .eyebrow {
+    margin-top: 25px;
 }
 
 /* ==================================================
-   09. GALLERY
+   GALLERY
 ================================================== */
 
 .gallery-section {
-    padding: var(--section-padding);
-
-    text-align: center;
-
-    background: var(--olive-dark);
+    padding-top: 100px;
+    padding-bottom: 100px;
 }
 
-.gallery-container {
-    max-width: 1000px;
-    margin: 40px auto 0;
-
+.gallery-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
+    grid-template-columns: 1.2fr 1fr;
+    grid-template-rows: repeat(2, 230px);
+    gap: 15px;
+    max-width: 780px;
+    margin: 40px auto 0;
 }
 
 .gallery-item {
     position: relative;
-
-    aspect-ratio: 4 / 5;
-
     overflow: hidden;
-
-    border: 1px solid var(--gold);
-
-    background: var(--olive-deep);
-
-    cursor: pointer;
+    padding: 0;
+    border: 3px solid var(--champagne);
+    background: var(--sage-light);
 }
 
 .gallery-item img {
     width: 100%;
     height: 100%;
-
     object-fit: cover;
-
-    transition: transform .6s ease;
+    transition: transform 0.6s ease;
 }
 
 .gallery-item:hover img {
     transform: scale(1.06);
 }
 
-/* ==================================================
-   10. LIGHTBOX
-================================================== */
-
-.lightbox {
-    position: fixed;
-    inset: 0;
-
-    z-index: 9999;
-
-    padding: 25px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: rgba(20, 30, 22, .96);
+.gallery-tall {
+    grid-row: span 2;
 }
 
-.lightbox img {
-    max-width: 90%;
-    max-height: 85vh;
-
-    object-fit: contain;
-
-    border: 1px solid var(--gold);
-}
-
-.lightbox-close,
-.lightbox button {
+.gallery-item > span {
     position: absolute;
-    top: 20px;
-    right: 25px;
+    right: 12px;
+    bottom: 12px;
+    color: white;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
 
-    border: none;
+.gallery-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 17px;
+    margin-top: 30px;
+}
+
+.round-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
     background: transparent;
+    color: var(--sage-dark);
+    font-size: 17px;
+    transition: 0.3s ease;
+}
 
+.round-button:hover {
+    background: var(--sage-dark);
     color: var(--champagne-light);
-    font-size: 32px;
+}
+
+#galleryCounter {
+    color: var(--sage-dark);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.slideshow-toggle {
+    margin: 0 0 0 12px;
+    border: none;
+    border-bottom: 1px solid var(--gold);
+    background: transparent;
 }
 
 /* ==================================================
-   11. RSVP SECTION
+   RSVP
 ================================================== */
 
 .rsvp-section {
-    padding: var(--section-padding);
-
-    text-align: center;
-
-    background: var(--olive-deep);
+    width: 100%;
+    max-width: none;
+    padding: 95px 20px;
+    background: #E9E8DC;
 }
 
-.rsvp-container {
-    max-width: 600px;
-    margin: 40px auto 0;
+.rsvp-section .section-note {
+    margin-bottom: 30px;
+}
 
-    padding: 38px 32px;
+.rsvp-open-button {
+    background: var(--sage-dark);
+}
 
-    border: 1px solid var(--border);
+.rsvp-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+    background: rgba(31, 43, 34, 0.75);
+    backdrop-filter: blur(5px);
+}
 
-    background: rgba(232, 217, 184, .05);
+.rsvp-modal.active,
+.rsvp-modal.show {
+    display: flex;
+}
 
+.rsvp-modal-card {
+    position: relative;
+    width: min(100%, 490px);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 40px;
+    border: 1px solid var(--gold);
+    background: var(--cream);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
     text-align: left;
+}
+
+.rsvp-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 17px;
+    border: none;
+    background: none;
+    color: var(--sage-dark);
+    font-size: 28px;
+}
+
+.rsvp-modal-decoration {
+    margin-bottom: 10px;
+    color: var(--gold);
+    text-align: center;
+    font-size: 25px;
+}
+
+.rsvp-modal-card > .eyebrow,
+.rsvp-modal-card > .script-heading,
+.rsvp-modal-note {
+    text-align: center;
+}
+
+.rsvp-modal-note {
+    margin: 10px auto 25px;
+    color: var(--muted);
+    font-size: 11px;
 }
 
 .rsvp-form {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 10px;
 }
 
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.form-group label,
 .rsvp-form label {
-    color: var(--champagne);
-
-    font-size: 10px;
-    letter-spacing: 1px;
+    color: var(--sage-dark);
+    font-size: 11px;
+    font-weight: 600;
 }
 
-.rsvp-form input,
+.rsvp-form input:not([type="checkbox"]),
 .rsvp-form select,
-.rsvp-form textarea,
-.form-group input,
-.form-group select,
-.form-group textarea {
+.rsvp-form textarea {
     width: 100%;
-    min-height: 45px;
-
     padding: 12px 14px;
-
-    border: 1px solid rgba(232, 217, 184, .4);
+    border: 1px solid var(--border);
     border-radius: 0;
-
     outline: none;
-
-    background: var(--olive-dark);
-
-    color: var(--champagne-light);
-
+    background: #fffdf8;
+    color: var(--text);
     font-size: 12px;
-}
-
-.rsvp-form textarea,
-.form-group textarea {
-    min-height: 110px;
-    resize: vertical;
 }
 
 .rsvp-form input:focus,
 .rsvp-form select:focus,
-.rsvp-form textarea:focus,
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-    border-color: var(--gold);
+.rsvp-form textarea:focus {
+    border-color: var(--gold-dark);
 }
 
-.rsvp-form input::placeholder,
-.rsvp-form textarea::placeholder {
-    color: rgba(245, 235, 215, .55);
-}
-
-.rsvp-form select option {
-    background: var(--olive-dark);
-    color: var(--champagne-light);
-}
-
-/* RSVP Submit Button */
-
-.rsvp-submit,
-.submit-button {
-    width: 100%;
-    min-height: 48px;
-
-    margin-top: 8px;
-    padding: 13px 20px;
-
-    border: 1px solid var(--gold);
-    border-radius: 0;
-
-    background: var(--olive);
-
-    color: var(--champagne-light);
-
-    font-size: 10px;
-    letter-spacing: 2px;
-
-    transition: .3s ease;
-}
-
-.rsvp-submit:hover,
-.submit-button:hover {
-    background: var(--champagne);
-    color: var(--olive-dark);
-}
-
-/* ==================================================
-   12. GUESTBOOK
-================================================== */
-
-.guestbook-section {
-    padding: var(--section-padding);
-
-    text-align: center;
-
-    background: var(--olive-dark);
-}
-
-.guestbook-container {
-    max-width: 700px;
-    margin: 40px auto 0;
-}
-
-.guestbook-form {
-    padding: 30px;
-
-    border: 1px solid var(--border);
-
-    background: rgba(232, 217, 184, .05);
-
-    text-align: left;
-}
-
-.guestbook-form input,
-.guestbook-form textarea {
-    width: 100%;
-
-    margin-bottom: 15px;
-    padding: 13px 15px;
-
-    border: 1px solid rgba(232, 217, 184, .4);
-    border-radius: 0;
-
-    outline: none;
-
-    background: var(--olive-deep);
-    color: var(--champagne-light);
-
-    font-size: 12px;
-}
-
-.guestbook-form textarea {
-    min-height: 120px;
+.rsvp-form textarea {
     resize: vertical;
 }
 
-.guestbook-form input:focus,
-.guestbook-form textarea:focus {
-    border-color: var(--gold);
-}
-
-.guestbook-form input::placeholder,
-.guestbook-form textarea::placeholder {
-    color: var(--muted);
-}
-
-.guestbook-list {
-    margin-top: 30px;
-
+.consent-line {
     display: flex;
-    flex-direction: column;
-    gap: 15px;
-
-    text-align: left;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 10px 0;
+    font-weight: 400 !important;
+    line-height: 1.6;
 }
 
-.guestbook-message {
-    padding: 22px;
-
-    border: 1px solid var(--border);
-
-    background: var(--olive-deep);
+.consent-line input {
+    margin-top: 4px;
+    accent-color: var(--sage-dark);
 }
 
-.guestbook-message h4 {
-    margin-bottom: 8px;
-
-    color: var(--champagne);
-    font-size: 21px;
+.submit-button {
+    width: 100%;
+    margin-top: 10px;
 }
 
-.guestbook-message p {
+.form-status {
+    color: var(--sage-dark);
+    font-size: 11px;
+    text-align: center;
+}
+
+.rsvp-success {
+    padding: 25px 0;
+    text-align: center;
+}
+
+.success-icon {
+    color: var(--gold);
+    font-size: 40px;
+}
+
+.rsvp-success h3 {
+    margin: 10px 0;
+}
+
+.rsvp-success p {
+    margin-bottom: 20px;
     color: var(--muted);
     font-size: 12px;
-    line-height: 1.9;
 }
 
 /* ==================================================
-   13. CLOSING SECTION
+   GUESTBOOK
+================================================== */
+
+.guestbook-section {
+    padding-top: 90px;
+    padding-bottom: 90px;
+}
+
+.guest-count {
+    margin: 15px 0 25px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.guest-count strong {
+    color: var(--gold-dark);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+}
+
+.guest-list {
+    max-width: 550px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+}
+
+.guest-list li {
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--border);
+    color: var(--sage-dark);
+    font-size: 12px;
+}
+
+.guest-empty {
+    color: var(--muted) !important;
+    font-style: italic;
+}
+
+.guest-privacy {
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* ==================================================
+   CLOSING
 ================================================== */
 
 .closing-section {
-    position: relative;
-
-    padding: 100px 22px;
-
-    text-align: center;
-
-    background: var(--olive-deep);
-}
-
-.closing-content {
-    max-width: 700px;
-    margin: auto;
-}
-
-.closing-title {
-    margin-bottom: 20px;
-
+    padding-top: 90px;
+    padding-bottom: 90px;
+    background: var(--sage-dark);
     color: var(--champagne-light);
-
-    font-family: var(--script);
-    font-size: clamp(48px, 8vw, 75px);
 }
 
-.closing-text {
-    color: var(--muted);
+.closing-section .script-heading {
+    max-width: 650px;
+    margin: 0 auto 20px;
+    color: var(--champagne-light);
+}
 
-    font-family: var(--serif);
-    font-size: 20px;
-    line-height: 1.8;
+.closing-section > p {
+    color: var(--champagne);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-style: italic;
 }
 
 .closing-names {
-    margin-top: 35px;
+    margin-top: 5px;
+    color: var(--champagne);
+    font-family: 'Great Vibes', cursive;
+    font-size: 45px;
+    font-weight: 400;
+}
 
-    color: var(--gold);
-
-    font-family: var(--serif);
-    font-size: 32px;
+.closing-section .text-link {
+    color: var(--champagne-light);
 }
 
 /* ==================================================
-   14. FOOTER
+   FOOTER
 ================================================== */
 
-footer {
-    padding: 28px 20px;
-
-    border-top: 1px solid var(--border);
-
-    background: var(--olive-deep);
-
-    color: var(--muted);
-
+.footer {
+    padding: 20px;
+    background: var(--sage-deep);
+    color: var(--champagne);
     text-align: center;
     font-size: 9px;
-    letter-spacing: 1.5px;
-}
-
-footer p {
-    line-height: 2;
-}
-
-footer span {
-    color: var(--gold);
+    letter-spacing: 3px;
 }
 
 /* ==================================================
-   15. GENERAL BUTTONS
+   LIGHTBOX
 ================================================== */
 
-.primary-button,
-.secondary-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    padding: 13px 25px;
-
-    border: 1px solid var(--gold);
-    border-radius: 0;
-
-    background: var(--olive);
-
-    color: var(--champagne-light);
-
-    text-decoration: none;
-
-    font-size: 10px;
-    letter-spacing: 1.5px;
-
-    transition: .3s ease;
-}
-
-.primary-button:hover,
-.secondary-button:hover {
-    background: var(--champagne);
-    color: var(--olive-dark);
-}
-
-/* ==================================================
-   16. AUDIO CONTROL
-================================================== */
-
-.music-control {
+.lightbox {
     position: fixed;
-
-    right: 20px;
-    bottom: 20px;
-
-    z-index: 1000;
-
-    width: 45px;
-    height: 45px;
-
-    display: flex;
+    inset: 0;
+    z-index: 3000;
+    display: none;
     align-items: center;
     justify-content: center;
+    padding: 55px 70px;
+    background: rgba(24, 34, 27, 0.94);
+}
 
-    border: 1px solid var(--gold);
-    border-radius: 50%;
+.lightbox.active,
+.lightbox.show {
+    display: flex;
+}
 
-    background: var(--olive-deep);
+.lightbox img {
+    max-width: min(850px, 85vw);
+    max-height: 80vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border: 1px solid var(--champagne);
+}
 
+.lightbox-close,
+.lightbox-arrow {
+    position: absolute;
+    border: none;
+    background: transparent;
+    color: var(--champagne-light);
+    cursor: pointer;
+}
+
+.lightbox-close {
+    top: 20px;
+    right: 30px;
+    font-size: 38px;
+}
+
+.lightbox-arrow {
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 45px;
+}
+
+.lightbox-arrow.prev {
+    left: 25px;
+}
+
+.lightbox-arrow.next {
+    right: 25px;
+}
+
+#lightboxCaption {
+    position: absolute;
+    bottom: 20px;
     color: var(--champagne);
-
-    box-shadow: 0 4px 15px rgba(0, 0, 0, .2);
+    font-size: 10px;
+    letter-spacing: 2px;
 }
 
 /* ==================================================
-   17. ANIMATIONS
+   RESPONSIVE — TABLET
 ================================================== */
 
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(15px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes softFloat {
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-5px);
-    }
-}
-
-.photo-cover-content {
-    animation: fadeIn 1.2s ease both;
-}
-
-.hero-content {
-    animation: fadeIn 1.2s ease both;
-}
-
-/* ==================================================
-   18. TABLET RESPONSIVE
-================================================== */
-
-@media screen and (max-width: 900px) {
-
-    :root {
-        --section-padding: 75px 22px;
-    }
-
-    .details-container {
-        gap: 15px;
-    }
-
-    .gallery-container {
-        gap: 12px;
+@media (max-width: 768px) {
+    .section-shell {
+        width: min(100% - 36px, 650px);
+        padding-top: 75px;
+        padding-bottom: 75px;
     }
 
     .hero {
-        min-height: 75vh;
+        padding-top: 90px;
+        padding-bottom: 80px;
+    }
+
+    .details-grid {
+        gap: 15px;
+    }
+
+    .detail-card {
+        padding: 28px 17px;
+    }
+
+    .family-contact-card {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .contact-information {
+        flex-basis: calc(100% - 90px);
+    }
+
+    .contact-actions {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .gallery-grid {
+        grid-template-rows: repeat(2, 190px);
     }
 }
 
 /* ==================================================
-   19. MOBILE RESPONSIVE
+   RESPONSIVE — MOBILE
 ================================================== */
 
-@media screen and (max-width: 600px) {
-
-    :root {
-        --section-padding: 65px 18px;
+@media (max-width: 520px) {
+    .photo-cover-frame {
+        inset: 13px;
     }
 
-    body {
-        font-size: 13px;
-    }
-
-    /* Cover */
-
-    .photo-cover .cover-photo {
-        object-position: center 40%;
-    }
-
-    .photo-cover .photo-cover-frame {
-        inset: 14px;
-    }
-
-    .photo-cover .photo-cover-content {
-        padding: 30px 18px 112px;
+    .photo-cover-content {
+        padding-bottom: 120px;
     }
 
     .photo-cover-eyebrow {
-        margin-bottom: 17px;
         font-size: 9px;
         letter-spacing: 3px;
     }
 
     .photo-cover-names {
-        font-size: clamp(40px, 11vw, 62px);
-        line-height: 1.15;
+        font-size: clamp(58px, 15vw, 78px);
     }
 
     .photo-cover-date {
-        margin-top: 15px;
+        font-size: 9px;
+        letter-spacing: 2.5px;
+    }
+
+    .cover-navigation {
+        bottom: 28px;
+        gap: 38px;
+    }
+
+    .cover-nav-item {
         font-size: 8px;
+    }
+
+    .cover-nav-icon {
+        font-size: 20px;
+    }
+
+    .music-control {
+        top: 13px;
+        right: 13px;
+    }
+
+    .section-shell {
+        width: calc(100% - 34px);
+        padding-top: 65px;
+        padding-bottom: 65px;
+    }
+
+    .hero {
+        padding-top: 85px;
+        padding-bottom: 75px;
+    }
+
+    .couple-names {
+        gap: 7px;
+        font-size: clamp(42px, 12vw, 60px);
+    }
+
+    .event-date {
+        font-size: 9px;
         letter-spacing: 2px;
     }
 
-    .photo-open-button {
-        min-width: 200px;
-        min-height: 47px;
-
-        margin-top: 23px;
-        padding: 12px 20px;
-
+    .event-place {
         font-size: 9px;
+        line-height: 1.8;
     }
 
-    .photo-cover .cover-navigation {
-        min-height: 78px;
-        padding: 8px 0;
+    .countdown-section,
+    .rsvp-section,
+    .quote-section {
+        width: 100%;
+        padding: 65px 17px;
     }
 
-    .photo-cover .cover-nav-item {
-        min-height: 58px;
-        gap: 5px;
-    }
-
-    .photo-cover .cover-nav-icon {
-        font-size: 21px;
-    }
-
-    .photo-cover .cover-nav-item span:last-child {
-        font-size: 7px;
-        letter-spacing: 1px;
-    }
-
-    /* Hero */
-
-    .hero {
-        min-height: 75vh;
-        min-height: 75svh;
-
-        padding: 75px 20px;
-    }
-
-    .hero-names {
-        font-size: clamp(55px, 14vw, 78px);
-    }
-
-    .hero-description {
-        font-size: 17px;
-    }
-
-    /* Countdown */
-
-    .countdown-section {
-        padding: 60px 15px;
-    }
-
-    .countdown-container {
+    .countdown {
         gap: 8px;
+        margin-top: 28px;
     }
 
-    .countdown-box {
-        padding: 17px 5px;
+    .countdown > div {
+        padding: 15px 4px;
     }
 
-    .countdown-box span,
-    .countdown-box .count-number {
-        font-size: 29px;
+    .countdown strong {
+        font-size: 32px;
     }
 
-    .countdown-box small {
+    .countdown span {
         font-size: 7px;
-        letter-spacing: 1px;
+        letter-spacing: 0.5px;
     }
 
-    /* Details */
-
-    .details-container {
+    .details-grid {
         grid-template-columns: 1fr;
         gap: 15px;
-
         margin-top: 30px;
     }
 
     .detail-card {
-        padding: 30px 18px;
+        padding: 30px 20px;
     }
 
-    /* Family Contacts */
-
-    .family-contact-container,
-    .family-contact-list {
-        grid-template-columns: 1fr;
-        gap: 13px;
+    .family-contact-section {
+        margin-top: 65px;
     }
 
     .family-contact-card {
-        padding: 25px 15px;
-    }
-
-    /* Gallery */
-
-    .gallery-container {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-    }
-
-    /* RSVP */
-
-    .rsvp-container {
+        flex-direction: column;
+        gap: 15px;
         padding: 25px 18px;
     }
 
-    /* Guestbook */
-
-    .guestbook-form {
-        padding: 20px 15px;
+    .contact-information {
+        flex-basis: auto;
+        width: 100%;
     }
 
-    /* Quote */
-
-    .quote-section {
-        padding: 70px 20px;
+    .contact-actions {
+        gap: 8px;
     }
 
-    /* Closing */
-
-    .closing-section {
-        padding: 75px 20px;
+    .contact-button {
+        padding: 10px 12px;
+        font-size: 8px;
     }
 
-    .closing-text {
-        font-size: 17px;
+    .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 220px 150px;
+        gap: 9px;
+        margin-top: 30px;
+    }
+
+    .gallery-tall {
+        grid-row: span 2;
+    }
+
+    .gallery-controls {
+        gap: 11px;
+    }
+
+    .slideshow-toggle {
+        flex-basis: 100%;
+        margin: 10px auto 0;
+        width: fit-content;
+    }
+
+    .rsvp-modal-card {
+        padding: 35px 22px;
+    }
+
+    .lightbox {
+        padding: 50px 35px;
+    }
+
+    .lightbox img {
+        max-width: 100%;
+        max-height: 75vh;
+    }
+
+    .lightbox-close {
+        top: 12px;
+        right: 17px;
+    }
+
+    .lightbox-arrow.prev {
+        left: 7px;
+    }
+
+    .lightbox-arrow.next {
+        right: 7px;
     }
 
     .closing-names {
-        font-size: 28px;
-    }
-
-    /* Audio */
-
-    .music-control {
-        right: 13px;
-        bottom: 13px;
-
-        width: 40px;
-        height: 40px;
+        font-size: 39px;
     }
 }
 
 /* ==================================================
-   20. SMALL MOBILE
+   SMALL MOBILE
 ================================================== */
 
-@media screen and (max-width: 360px) {
-
-    .photo-cover-names {
-        font-size: 38px;
+@media (max-width: 360px) {
+    .cover-navigation {
+        gap: 25px;
     }
 
-    .photo-cover .cover-navigation {
-        min-height: 72px;
-    }
-
-    .photo-cover .photo-cover-content {
-        padding-bottom: 100px;
-    }
-
-    .countdown-container {
+    .countdown {
         gap: 5px;
     }
 
-    .countdown-box {
-        padding: 14px 3px;
+    .countdown strong {
+        font-size: 27px;
     }
 
-    .countdown-box span,
-    .countdown-box .count-number {
-        font-size: 25px;
+    .gallery-grid {
+        grid-template-rows: 180px 125px;
     }
 
-    .gallery-container {
-        gap: 7px;
+    .contact-actions {
+        flex-direction: column;
+        width: 100%;
     }
-}
 
-/* ==================================================
-   21. ACCESSIBILITY & FINAL FIXES
-================================================== */
-
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
-select:focus-visible {
-    outline: 2px solid var(--gold);
-    outline-offset: 3px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
+    .contact-button {
+        width: 100%;
     }
 }
+```
